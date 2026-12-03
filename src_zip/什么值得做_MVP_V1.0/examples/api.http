@@ -1,0 +1,48 @@
+### First request obtains guest cookie. For a real client, cookie is set by server.
+POST http://localhost:8000/api/v1/sessions/guest
+Content-Type: application/json
+
+{}
+
+### Evaluate concrete opportunity (replace Idempotency-Key for new request)
+POST http://localhost:8000/api/v1/assessments
+Content-Type: application/json
+Idempotency-Key: 9170cbfb-61f0-44c9-a9e5-9d18ac85ed8b
+
+{
+  "mode": "EVALUATE",
+  "question": "一家招聘远程客服的公司要求先交3000元押金，这个机会值得做吗？",
+  "attachment_ids": [],
+  "profile": {"skills": ["客服"], "hours_per_week": 8, "max_loss_cny": 3000}
+}
+
+### Discover directions; real results require published opportunity cards
+POST http://localhost:8000/api/v1/assessments
+Content-Type: application/json
+Idempotency-Key: 29e1c229-02aa-4083-b891-4427520603bb
+
+{
+  "mode": "DISCOVER",
+  "question": "我会Python，每周周末有半天，想找一个低成本副业方向",
+  "attachment_ids": [],
+  "profile": {"skills": ["Python"], "hours_per_week": 4, "max_loss_cny": 3000}
+}
+
+### Poll own assessment, substitute a real generated id
+GET http://localhost:8000/api/v1/assessments/REPLACE_ASSESSMENT_ID
+
+### Follow up
+POST http://localhost:8000/api/v1/assessments/REPLACE_ASSESSMENT_ID/follow-ups
+Content-Type: application/json
+Idempotency-Key: ef153fc0-718a-43f0-a93a-00a3e9f229c1
+
+{"message":"合同规定退款最多10%，请重新判断","attachment_ids":[]}
+
+### Give feedback
+POST http://localhost:8000/api/v1/assessments/REPLACE_ASSESSMENT_ID/feedback
+Content-Type: application/json
+
+{"type":"HELPFUL","comment":"建议清晰"}
+
+### Delete own report
+DELETE http://localhost:8000/api/v1/assessments/REPLACE_ASSESSMENT_ID

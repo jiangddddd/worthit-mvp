@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.whatworthdoing.example/schemas/discover_result.schema.json",
+  "title": "OpportunityDiscoveryV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "status", "headline", "profile_summary", "recommendations", "limitations", "follow_up"],
+  "properties": {
+    "kind": {"const": "DISCOVER"},
+    "status": {"enum": ["RECOMMENDATIONS", "NO_MATCH"]},
+    "headline": {"type": "string", "minLength": 1, "maxLength": 120},
+    "profile_summary": {"type": "string", "minLength": 1},
+    "recommendations": {"type": "array", "maxItems": 3, "items": {"type": "object", "additionalProperties": false, "required": ["opportunity_id", "title", "fit_reason", "main_risk", "first_validation_step", "budget_note", "confidence"], "properties": {"opportunity_id": {"type": "integer", "minimum": 1}, "title": {"type": "string"}, "fit_reason": {"type": "string"}, "main_risk": {"type": "string"}, "first_validation_step": {"type": "string"}, "budget_note": {"type": "string"}, "confidence": {"enum": ["HIGH", "MEDIUM", "LOW"]}}}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "follow_up": {"type": ["string", "null"]}
+  }
+}

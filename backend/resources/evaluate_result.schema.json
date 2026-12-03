@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.whatworthdoing.example/schemas/evaluate_result.schema.json",
+  "title": "OpportunityEvaluationV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "decision", "headline", "summary", "confidence", "evidence_level", "reasons", "facts", "user_claims", "unknowns", "risk_flags", "economics", "actions", "reversal_conditions", "follow_up"],
+  "properties": {
+    "kind": {"const": "EVALUATE"},
+    "decision": {"enum": ["TRY", "CAUTION", "AVOID", "INSUFFICIENT"]},
+    "headline": {"type": "string", "minLength": 1, "maxLength": 120},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "confidence": {"enum": ["HIGH", "MEDIUM", "LOW"]},
+    "evidence_level": {"enum": ["SUFFICIENT", "PARTIAL", "INSUFFICIENT"]},
+    "reasons": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "object", "additionalProperties": false, "required": ["text", "basis"], "properties": {"text": {"type": "string", "minLength": 1}, "basis": {"enum": ["VERIFIED_FACT", "USER_CLAIM", "INFERENCE", "GENERAL_KNOWLEDGE"]}}}},
+    "facts": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["claim_id", "text", "source_snapshot_ids"], "properties": {"claim_id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,32}$"}, "text": {"type": "string", "minLength": 1}, "source_snapshot_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1}}}}},
+    "user_claims": {"type": "array", "items": {"type": "string"}},
+    "unknowns": {"type": "array", "items": {"type": "string"}},
+    "risk_flags": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["code", "severity", "explanation"], "properties": {"code": {"type": "string", "pattern": "^RF[0-9]{2}$"}, "severity": {"enum": ["LOW", "MEDIUM", "HIGH"]}, "explanation": {"type": "string", "minLength": 1}}}},
+    "economics": {"type": "object", "additionalProperties": false, "required": ["currency", "upfront_cost", "monthly_revenue", "monthly_cost", "monthly_profit", "payback_months", "assumptions", "limitations"], "properties": {"currency": {"const": "CNY"}, "upfront_cost": {"type": ["number", "null"], "minimum": 0}, "monthly_revenue": {"type": ["number", "null"]}, "monthly_cost": {"type": ["number", "null"], "minimum": 0}, "monthly_profit": {"type": ["number", "null"]}, "payback_months": {"type": ["number", "null"], "minimum": 0}, "assumptions": {"type": "array", "items": {"type": "string"}}, "limitations": {"type": "string"}}},
+    "actions": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "object", "additionalProperties": false, "required": ["step", "why", "estimated_cost_cny"], "properties": {"step": {"type": "string"}, "why": {"type": "string"}, "estimated_cost_cny": {"type": ["number", "null"], "minimum": 0}}}},
+    "reversal_conditions": {"type": "array", "items": {"type": "string"}},
+    "follow_up": {"type": ["string", "null"]}
+  }
+}

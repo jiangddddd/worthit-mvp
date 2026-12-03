@@ -1,0 +1,34 @@
+name: worthit
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: worthit-mvp:latest
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      APP_ENV: production
+      APP_BASE_URL: ${APP_BASE_URL:?请在 .env 中设置实际访问地址，例如 http://192.168.1.100:8000}
+      DATABASE_URL: sqlite+aiosqlite:////data/worthit.db
+      UPLOAD_ROOT: /data/uploads
+      SESSION_SECRET: ${SESSION_SECRET:?请在 .env 中设置随机会话密钥}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:?请在 .env 中设置独立的管理员凭据}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      AI_PROVIDER: ${AI_PROVIDER:-moonshot}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_API_BASE_URL: ${AI_API_BASE_URL:-https://api.moonshot.cn/v1}
+      AI_MODEL: ${AI_MODEL:-kimi-k2.6}
+      AI_VISION_MODEL: ${AI_VISION_MODEL:-kimi-k2.6}
+      SEARCH_PROVIDER: ${SEARCH_PROVIDER:-none}
+      SEARCH_API_KEY: ${SEARCH_API_KEY:-}
+      SEARCH_MAX_QUERIES: ${SEARCH_MAX_QUERIES:-2}
+      SEARCH_MAX_RESULTS: ${SEARCH_MAX_RESULTS:-3}
+    volumes:
+      - worthit-data:/data
+
+volumes:
+  worthit-data:
